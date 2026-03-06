@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cton2napqmh2w"]
+
+[ext_resource type="Script" uid="uid://chquo0kufheig" path="res://shop.gd" id="1_viryw"]
+[ext_resource type="Texture2D" uid="uid://d1rdm00af0j0d" path="res://textures/ShopBackground.png" id="2_e7rdd"]
+
+[node name="Shop" type="Control" unique_id=1160850631]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1024.0
+offset_bottom = 768.0
+script = ExtResource("1_viryw")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=300587090]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_e7rdd")
+
+[node name="Panel" type="Panel" parent="." unique_id=1491913628]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -296.0
+offset_right = 54.0
+offset_bottom = 339.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Panel" unique_id=821961187]
+layout_mode = 0
+offset_left = 215.0
+offset_top = -76.0
+offset_right = 307.0
+offset_bottom = -23.0
+theme_override_font_sizes/font_size = 38
+text = "Shop"
+
+[node name="GoldLabel" type="Label" parent="Panel" unique_id=45039545]
+layout_mode = 0
+offset_left = 449.0
+offset_top = -56.0
+offset_right = 526.0
+offset_bottom = -21.0
+theme_override_font_sizes/font_size = 24
+text = "Gold:0"
+
+[node name="BuyPotionButton" type="Button" parent="Panel" unique_id=1539311227]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 4.0
+offset_right = 240.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 18
+text = "Potion
+25 Gold"
+
+[node name="BackButton" type="Button" parent="Panel" unique_id=890163218]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 588.0
+offset_right = 74.0
+offset_bottom = 635.0
+theme_override_font_sizes/font_size = 26
+text = "Back"
+
+[connection signal="pressed" from="Panel/BuyPotionButton" to="." method="_on_buy_potion_pressed"]
+[connection signal="pressed" from="Panel/BuyPotionButton" to="." method="_on_buy_potion_button_pressed"]
+[connection signal="pressed" from="Panel/BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Panel/BackButton" to="." method="_on_back_button_pressed"]

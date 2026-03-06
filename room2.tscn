@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://m1s64rihyd13"]
+
+[ext_resource type="Script" uid="uid://yigar0qk2xft" path="res://room_2.gd" id="1_owswg"]
+[ext_resource type="Texture2D" uid="uid://cu27apbggsrto" path="res://textures/Room2Background.png" id="2_08gkj"]
+[ext_resource type="Texture2D" uid="uid://bahfaxyyktfc3" path="res://enemies/Job.png" id="3_08gkj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hp4u"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Room2" type="Control" unique_id=25699178]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_owswg")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1832519111]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_08gkj")
+
+[node name="MessageLabel" type="Label" parent="." unique_id=49113204]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 539.0
+offset_right = 1025.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 32
+
+[node name="ExitHotspot" type="Button" parent="." unique_id=358184541]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 271.0
+offset_right = 811.0
+offset_bottom = 363.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7hp4u")
+
+[node name="JobHotspot" type="Button" parent="." unique_id=1177978485]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 388.0
+offset_right = 672.0
+offset_bottom = 516.0
+mouse_default_cursor_shape = 2
+
+[node name="JobSprite" type="TextureRect" parent="JobHotspot" unique_id=1122080876]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 127.0
+offset_bottom = 128.0
+texture = ExtResource("3_08gkj")
+stretch_mode = 3
+
+[node name="RandomEnemyHotspot" type="TextureButton" parent="." unique_id=133747439]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 165.0
+offset_right = 271.0
+offset_bottom = 474.0
+
+[node name="BackHotspot" type="TextureButton" parent="." unique_id=683216398]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.039
+anchor_bottom = 0.052
+offset_left = 481.0
+offset_top = 703.0
+offset_right = 491.064
+offset_bottom = 712.064
+
+[connection signal="pressed" from="ExitHotspot" to="." method="_on_exit_hotspot_pressed"]
+[connection signal="pressed" from="JobHotspot" to="." method="_on_job_hotspot_pressed"]
+[connection signal="pressed" from="RandomEnemyHotspot" to="." method="_on_random_enemy_hotspot_pressed"]
+[connection signal="pressed" from="BackHotspot" to="." method="_on_back_hotspot_pressed"]

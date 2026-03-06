@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bn4yxs7vwrc1g"]
+
+[ext_resource type="Script" uid="uid://dcyuolbynebid" path="res://InventoryUI.gd" id="1_dsn3v"]
+[ext_resource type="Texture2D" uid="uid://bw5yefucdqanh" path="res://textures/InventoryBackground.png" id="2_xlonu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dsn3v"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.09019608, 0.09019608, 0.09019608, 0.22352941)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=1165869750]
+script = ExtResource("1_dsn3v")
+
+[node name="ModalBlocker" type="ColorRect" parent="." unique_id=1733277822]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20784314, 0.20784314, 0.20784314, 0.06666667)
+
+[node name="Panel" type="Panel" parent="." unique_id=496022073]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = -204.0
+offset_right = 296.0
+offset_bottom = 296.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dsn3v")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1860460886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xlonu")
+
+[node name="InventoryLabel" type="RichTextLabel" parent="Panel" unique_id=1546691235]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 37.0
+offset_top = 33.0
+offset_right = -415.0
+offset_bottom = 357.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="PlayerManaBar" type="ProgressBar" parent="Panel" unique_id=1495685746]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 350.0
+offset_right = 151.0
+offset_bottom = 373.0
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="Panel/PlayerManaBar" unique_id=696597169]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 79.0
+offset_bottom = 23.0
+
+[node name="PlayerHPBar" type="ProgressBar" parent="Panel" unique_id=1591784693]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 386.0
+offset_right = 159.0
+offset_bottom = 413.0
+theme_override_colors/font_color = Color(0.49953538, 0.13959399, 0.12676543, 1)
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="Panel/PlayerHPBar" unique_id=1329207281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="XPBar" type="ProgressBar" parent="Panel" unique_id=718114048]
+layout_mode = 0
+offset_left = 493.0
+offset_top = 30.0
+offset_right = 571.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.7654119, 0.52386063, 0.22978494, 1)
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="Panel/XPBar" unique_id=44869165]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=2145318955]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 97.0
+offset_right = 582.0
+offset_bottom = 426.0
+
+[node name="GridContainer" type="GridContainer" parent="Panel/ScrollContainer" unique_id=564598846]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 60
+columns = 5
+
+[node name="SaveButton" type="Button" parent="Panel" unique_id=1700377478]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 452.0
+offset_right = 289.0
+offset_bottom = 483.0
+text = "Save"
+
+[node name="LoadButton" type="Button" parent="Panel" unique_id=177305465]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 452.0
+offset_right = 365.0
+offset_bottom = 483.0
+text = "Load"
+
+[node name="ResetButton" type="Button" parent="Panel" unique_id=821033959]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 452.0
+offset_right = 428.0
+offset_bottom = 483.0
+text = "Reset"
+
+[node name="PotionButton" type="Button" parent="Panel" unique_id=486971699]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 31.0
+offset_right = 288.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.53333336, 1, 0.53333336, 1)
+
+[connection signal="pressed" from="Panel/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Panel/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="Panel/ResetButton" to="." method="_on_reset_button_pressed"]

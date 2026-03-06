@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://chg1fx7pyms7r"]
+
+[ext_resource type="Script" uid="uid://ec2c1kfo3t4u" path="res://room_1.gd" id="1_8e036"]
+[ext_resource type="Texture2D" uid="uid://bcxill0716aq3" path="res://textures/Room1Background.png" id="2_8e036"]
+[ext_resource type="Texture2D" uid="uid://df54sb48ywfsv" path="res://textures/key.png" id="3_vk7w7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntrsl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewo4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Room1" type="Control" unique_id=1241378011]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8e036")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=194434448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8e036")
+
+[node name="KeyHotspot" type="Button" parent="." unique_id=1295984490]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 260.0
+offset_right = 537.0
+offset_bottom = 350.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ntrsl")
+
+[node name="TextureRect" type="TextureRect" parent="KeyHotspot" unique_id=1056176848]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.127
+anchor_top = -0.34800002
+anchor_bottom = 0.5
+offset_left = 11.493006
+offset_top = 30.319994
+offset_right = 60.333008
+offset_bottom = 41.216003
+grow_vertical = 2
+texture = ExtResource("3_vk7w7")
+expand_mode = 1
+
+[node name="DoorHotspot" type="Button" parent="." unique_id=292601875]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 234.0
+offset_right = 271.0
+offset_bottom = 693.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dewo4")
+
+[node name="MessageLabel" type="Label" parent="." unique_id=1015963911]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 686.0
+offset_right = 1035.0
+offset_bottom = 790.0
+theme_override_font_sizes/font_size = 32
+
+[node name="ShopHotspot" type="TextureButton" parent="." unique_id=583959427]
+layout_mode = 0
+offset_left = 689.0
+offset_top = 262.0
+offset_right = 855.0
+offset_bottom = 747.0
+
+[connection signal="pressed" from="KeyHotspot" to="." method="_on_key_hotspot_pressed"]
+[connection signal="pressed" from="DoorHotspot" to="." method="_on_door_hotspot_pressed"]
+[connection signal="pressed" from="ShopHotspot" to="." method="_on_shop_hotspot_pressed"]

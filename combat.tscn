@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://bgbs6mvamq828"]
+
+[ext_resource type="Script" uid="uid://bpky1i68ok30m" path="res://combat.gd" id="1_s0t75"]
+[ext_resource type="Texture2D" uid="uid://6tgxf2o7164s" path="res://textures/CombatBackground.png" id="2_s0t75"]
+
+[node name="Combat" type="Control" unique_id=228884979]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s0t75")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=183438538]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_s0t75")
+
+[node name="EnemyBody" type="Node2D" parent="." unique_id=464417689]
+position = Vector2(675, 347)
+
+[node name="HeadSprite" type="Sprite2D" parent="EnemyBody" unique_id=473767846]
+position = Vector2(0, -140)
+
+[node name="TorsoSprite" type="Sprite2D" parent="EnemyBody" unique_id=1219817721]
+position = Vector2(0, -40)
+
+[node name="RightArmSprite" type="Sprite2D" parent="EnemyBody" unique_id=809513475]
+position = Vector2(80, -70)
+
+[node name="LeftArmSprite" type="Sprite2D" parent="EnemyBody" unique_id=1945830664]
+position = Vector2(-80, -70)
+
+[node name="RightLegSprite" type="Sprite2D" parent="EnemyBody" unique_id=2091115982]
+position = Vector2(60, 90)
+
+[node name="LeftLegSprite" type="Sprite2D" parent="EnemyBody" unique_id=1006773869]
+position = Vector2(-60, 90)
+
+[node name="EnemyHP" type="ProgressBar" parent="." unique_id=745338617]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 234.0
+offset_right = 807.0
+offset_bottom = 261.0
+max_value = 60.0
+value = 60.0
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="EnemyHP" unique_id=1540808143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 1.0
+offset_right = -2.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnemyName" type="Label" parent="." unique_id=617284129]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.020000001
+anchor_bottom = 0.030000001
+offset_left = 688.0
+offset_top = 192.0
+offset_right = 721.43304
+offset_bottom = 204.95999
+theme_override_font_sizes/font_size = 26
+text = "Job"
+
+[node name="PlayerHP" type="ProgressBar" parent="." unique_id=65301453]
+layout_mode = 0
+offset_top = 698.0
+offset_right = 141.0
+offset_bottom = 768.0
+value = 100.0
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="PlayerHP" unique_id=1444859793]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerHPName" type="Label" parent="." unique_id=519148106]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 649.0
+offset_right = 113.0
+offset_bottom = 694.0
+theme_override_font_sizes/font_size = 32
+text = "Player"
+
+[node name="AttackBtn" type="Button" parent="." unique_id=1669965690]
+layout_mode = 0
+offset_left = 737.0
+offset_top = 580.0
+offset_right = 813.0
+offset_bottom = 619.0
+theme_override_font_sizes/font_size = 22
+text = "Attack"
+
+[node name="PotionBtn" type="Button" parent="." unique_id=1802364876]
+layout_mode = 0
+offset_left = 919.0
+offset_top = 581.0
+offset_right = 996.0
+offset_bottom = 620.0
+theme_override_font_sizes/font_size = 22
+text = "Potion
+"
+
+[node name="FleeBtn" type="Button" parent="." unique_id=1777629502]
+layout_mode = 0
+offset_left = 947.0
+offset_top = 703.0
+offset_right = 998.0
+offset_bottom = 742.0
+theme_override_font_sizes/font_size = 22
+text = "Flee"
+
+[node name="FireballBtn" type="Button" parent="." unique_id=134858694]
+layout_mode = 0
+offset_left = 737.0
+offset_top = 621.0
+offset_right = 863.0
+offset_bottom = 660.0
+theme_override_font_sizes/font_size = 22
+text = "Fireball(15)
+"
+
+[node name="HealBtn" type="Button" parent="." unique_id=775021920]
+layout_mode = 0
+offset_left = 737.0
+offset_top = 663.0
+offset_right = 809.0
+offset_bottom = 694.0
+theme_override_font_sizes/font_size = 22
+text = "Heal(20)"
+
+[node name="CombatLog" type="RichTextLabel" parent="." unique_id=1705938354]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.020000001
+anchor_bottom = 0.026
+offset_left = 3.0
+offset_top = 548.0
+offset_right = 142.52
+offset_bottom = 625.032
+bbcode_enabled = true
+
+[node name="PlayerMana" type="ProgressBar" parent="." unique_id=942094583]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 699.0
+offset_right = 290.0
+offset_bottom = 768.0
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="PlayerMana" unique_id=890100287]
+layout_mode = 0
+offset_right = 147.0
+offset_bottom = 69.0
+
+[connection signal="pressed" from="AttackBtn" to="." method="_on_attack_btn_pressed"]
+[connection signal="pressed" from="PotionBtn" to="." method="_on_potion_btn_pressed"]
+[connection signal="pressed" from="FleeBtn" to="." method="_on_flee_btn_pressed"]
+[connection signal="pressed" from="FireballBtn" to="." method="_on_fireball_btn_pressed"]
+[connection signal="pressed" from="HealBtn" to="." method="_on_heal_btn_pressed"]
